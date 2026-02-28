@@ -10,7 +10,7 @@ public interface ClienteService {
 
     Cliente inserir(Cliente cliente);
 
-    Cliente atualizar(Cliente cliente);
+    Cliente atualizar(Long id,Cliente cliente);
 
     void deletar(Long id);
 }

@@ -2,6 +2,7 @@ package john.samp.lab_padroes_projeto_spring.controller;
 
 import john.samp.lab_padroes_projeto_spring.model.Cliente;
 import john.samp.lab_padroes_projeto_spring.service.ClienteService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("clientes")
 public class ClienteController {
 
+    @Autowired
     private ClienteService clienteService;
 
     @GetMapping
@@ -33,9 +35,9 @@ public class ClienteController {
         return ResponseEntity.ok(clienteService.inserir(cliente));
     }
 
-    @PutMapping
-    public ResponseEntity<Cliente> atualizar(@RequestBody Cliente cliente) {
-        return ResponseEntity.ok(clienteService.atualizar(cliente));
+    @PutMapping("id")
+    public ResponseEntity<Cliente> atualizar(@PathVariable Long id ,@RequestBody Cliente cliente) {
+        return ResponseEntity.ok(clienteService.atualizar(id,cliente));
     }
 
     @DeleteMapping("{id}")
